@@ -241,6 +241,7 @@ export const FIGURES: Record<string, Figure> = {
   },
   leg_curl: {
     alt: 'Op je buik op de machine: hielen naar je billen buigen, langzaam terug',
+    note: 'De afbeelding toont de variant met een dumbbell; jij doet hem op de machine. De beweging is hetzelfde.',
     ground: ['h', 34],
     a: { t: 180, ua: 100, fa: 60, th: 0, sh: 0, ft: 90, ft2: 90 },
     b: { t: 180, ua: 100, fa: 60, th: 0, sh: -75, ft: 15, ft2: 15 },
@@ -310,11 +311,16 @@ function crossTrainer(alt: string): Figure {
   };
 }
 
-/* Afbeeldingen (gegenereerd, 480 × 480 webp). De crosstrainer-afbeelding dient voor beide crosstrainer-oefeningen. */
+/* Afbeeldingen (gegenereerd, 480 × 480 webp), voor alle 33 oefeningen.
+   De crosstrainer-afbeelding dient voor beide crosstrainer-oefeningen. */
 const IMAGES: Record<string, string> = {
   fr_quad: 'fr_quad.webp', fr_bil: 'fr_bil.webp', fr_rug: 'fr_rug.webp', fr_ham: 'fr_ham.webp', fr_kuit: 'fr_kuit.webp',
   wu_cross: 'wu_cross.webp', tabata_cross: 'wu_cross.webp', wave_fiets: 'wave_fiets.webp',
   groiner: 'groiner.webp', kll_ham: 'kll_ham.webp', mwgs: 'mwgs.webp', squat_rot: 'squat_rot.webp', quadrup: 'quadrup.webp', kll: 'kll.webp',
   goblet: 'goblet.webp', db_incline: 'db_incline.webp', hip_thrust: 'hip_thrust.webp', db_rdl: 'db_rdl.webp',
+  pulley_row: 'pulley_row.webp', db_row: 'db_row.webp', db_split: 'db_split.webp', side_raise: 'side_raise.webp',
+  bb_split: 'bb_split.webp', lat_pull: 'lat_pull.webp', leg_curl: 'leg_curl.webp', db_press: 'db_press.webp',
+  db_complex: 'db_complex.webp', rollout: 'rollout.webp', rev_fly: 'rev_fly.webp', pallof: 'pallof.webp',
+  plank: 'plank.webp', woodchop: 'woodchop.webp', wu_roei: 'wu_roei.webp',
 };
 for (const [id, file] of Object.entries(IMAGES)) FIGURES[id].image = file;

@@ -3,12 +3,17 @@
      zonder verbinding de bewaarde kopie.
    - Overige bestanden (met hash in de naam, veranderen nooit): eerst de cache.
    Verhoog VERSION als de lijst SHELL verandert (bijvoorbeeld een nieuwe afbeelding). */
-const VERSION = 'pto-v3';
+const VERSION = 'pto-v4';
 const SHELL = [
   './', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png',
   // Oefenafbeeldingen: vooraf bewaard, zodat ze ook zonder bereik in de sportschool zichtbaar zijn.
+  './exercises/bb_split.webp',
+  './exercises/db_complex.webp',
   './exercises/db_incline.webp',
+  './exercises/db_press.webp',
   './exercises/db_rdl.webp',
+  './exercises/db_row.webp',
+  './exercises/db_split.webp',
   './exercises/fr_bil.webp',
   './exercises/fr_ham.webp',
   './exercises/fr_kuit.webp',
@@ -19,11 +24,21 @@ const SHELL = [
   './exercises/hip_thrust.webp',
   './exercises/kll.webp',
   './exercises/kll_ham.webp',
+  './exercises/lat_pull.webp',
+  './exercises/leg_curl.webp',
   './exercises/mwgs.webp',
+  './exercises/pallof.webp',
+  './exercises/plank.webp',
+  './exercises/pulley_row.webp',
   './exercises/quadrup.webp',
+  './exercises/rev_fly.webp',
+  './exercises/rollout.webp',
+  './exercises/side_raise.webp',
   './exercises/squat_rot.webp',
   './exercises/wave_fiets.webp',
+  './exercises/woodchop.webp',
   './exercises/wu_cross.webp',
+  './exercises/wu_roei.webp',
 ];
 
 self.addEventListener('install', (event) => {

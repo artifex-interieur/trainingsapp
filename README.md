@@ -47,6 +47,13 @@ Maak regelmatig een back-up: browsergegevens wissen verwijdert ook je trainingen
   figuur om de animatie te pauzeren. Bij "minder beweging" in je telefooninstellingen zie
   je start- en eindhouding over elkaar.
 
+## Wat er in v0.4 veranderde
+
+- **Alle 33 oefeningen hebben nu een afbeelding.** 15 nieuw: pulley row, single arm row, split squats,
+  side raise, lat pulldown, leg curl, shoulder press, dumbbell complex, rollout, reverse fly, pallof press,
+  plank, woodchop en roeien. Alle afbeeldingen samen zijn ongeveer 680 kB en worden offline bewaard.
+- Leg curl: de afbeelding toont de variant met een dumbbell; het onderschrift zegt dat.
+
 ## Wat er in v0.3 veranderde
 
 - **Afbeelding bij 18 oefeningen** (foamrollen, warming-up, mobiliteit, goblet squat, incline press,
