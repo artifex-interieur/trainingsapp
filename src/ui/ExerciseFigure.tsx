@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { FIGURES, type Figure, type Gear, type JointName, type Pose, type Ref } from './exerciseFigures';
+import { gifFor } from './exerciseGifs';
 
 /* ────────────────────────────────────────────────────────────
    Tekent een oefening als bewegend figuurtje uit twee houdingen.
@@ -188,10 +189,14 @@ export const hasFigure = (id: string) => id in FIGURES;
 export default function ExerciseFigure({ id, frame }: { id: string; frame?: 0 | 1 }) {
   const fig = FIGURES[id];
   const reduced = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-  const photo = frame === undefined ? fig?.image : undefined;
-  const [showPhoto, setShowPhoto] = useState(true);
-  const photoMode = !!photo && showPhoto;
-  const moving = !!fig?.b && !reduced && frame === undefined && !photoMode;
+  const inApp = frame === undefined;            // in de app; de ontwikkelgalerij geeft `frame` mee
+  const photo = inApp ? fig?.image : undefined;
+  const gif = inApp ? gifFor(id) : undefined;
+  // Standaard de animatie; wie "minder beweging" heeft ingesteld, ziet eerst de foto.
+  const [tab, setTab] = useState<'anim' | 'photo'>(reduced && photo ? 'photo' : 'anim');
+  const photoMode = !!photo && tab === 'photo';
+  const gifMode = !!gif && !photoMode;
+  const moving = !!fig?.b && !reduced && inApp && !photoMode && !gifMode;
   const [playing, setPlaying] = useState(true);
   const t = usePhase(moving, playing);
 
@@ -216,16 +221,18 @@ export default function ExerciseFigure({ id, frame }: { id: string; frame?: 0 | 
   if (!fig || !still) return null;
 
   const switcher = photo && (
-    <button type="button" className="exfig-switch" onClick={() => setShowPhoto((v) => !v)}>
-      {photoMode ? '▶ Bekijk de beweging' : '◻ Terug naar foto'}
-    </button>
+    <div className="exfig-tabs" role="tablist" aria-label="Weergave">
+      <button type="button" role="tab" aria-selected={!photoMode} data-on={!photoMode ? 1 : 0} onClick={() => setTab('anim')}>Animatie</button>
+      <button type="button" role="tab" aria-selected={photoMode} data-on={photoMode ? 1 : 0} onClick={() => setTab('photo')}>Foto</button>
+    </div>
   );
 
-  if (photoMode) {
+  if (photoMode || gifMode) {
+    const src = photoMode ? `${import.meta.env.BASE_URL}exercises/${photo}` : gif!;
     return (
       <figure className="exfig exfig-photo">
-        <img src={`${import.meta.env.BASE_URL}exercises/${photo}`} alt={fig.alt} loading="lazy" width={480} height={480} />
         {switcher}
+        <img key={src} src={src} alt={fig.alt} loading="lazy" width={480} height={480} />
         {fig.note && <figcaption>{fig.note}</figcaption>}
       </figure>
     );
@@ -238,6 +245,7 @@ export default function ExerciseFigure({ id, frame }: { id: string; frame?: 0 | 
 
   return (
     <figure className="exfig">
+      {switcher}
       <button type="button" className="exfig-stage" onClick={() => setPlaying((p) => !p)} disabled={!moving}
         aria-label={moving ? (playing ? 'Animatie pauzeren' : 'Animatie afspelen') : 'Afbeelding van de oefening'}>
         <svg viewBox={box} role="img" aria-label={fig.alt}>
@@ -250,7 +258,6 @@ export default function ExerciseFigure({ id, frame }: { id: string; frame?: 0 | 
         </svg>
         {moving && !playing && <span className="exfig-play" aria-hidden="true">▶</span>}
       </button>
-      {switcher}
       {fig.note && <figcaption>{fig.note}</figcaption>}
     </figure>
   );

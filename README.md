@@ -47,6 +47,15 @@ Maak regelmatig een back-up: browsergegevens wissen verwijdert ook je trainingen
   figuur om de animatie te pauzeren. Bij "minder beweging" in je telefooninstellingen zie
   je start- en eindhouding over elkaar.
 
+## Wat er in v0.5 veranderde
+
+- **GIF-animaties** (`public/exercise-gifs/`, gekoppeld via `manifest.json`) vervangen het bewegende
+  vectorfiguur bij 29 oefeningen. Onder **Hoe?** kies je **Animatie** of **Foto**.
+- Bij **side raise, rear delt fly, woodchop en groiner** blijft het vectorfiguur: die GIF's tonen de
+  oefening niet correct (de reden staat per oefening in het manifest, met `gif: null`).
+- GIF's en foto's laden lokaal en worden bij het eerste openen offline bewaard (samen ongeveer 3,4 MB).
+- Met "minder beweging" aan op je telefoon opent de uitleg met de foto.
+
 ## Wat er in v0.4 veranderde
 
 - **Alle 33 oefeningen hebben nu een afbeelding.** 15 nieuw: pulley row, single arm row, split squats,
@@ -72,7 +81,8 @@ Maak regelmatig een back-up: browsergegevens wissen verwijdert ook je trainingen
 | `src/domain/` | Rekenregels zonder React of opslag, met tests (`trainingEngine.test.ts`) |
 | `src/data/` | Opslag in IndexedDB en controle van back-ups |
 | `src/ui/` | Figuurtekenaar (`ExerciseFigure.tsx`), houdingen en afbeeldingen per oefening (`exerciseFigures.ts`) |
-| `public/exercises/` | Afbeeldingen per oefening |
+| `public/exercises/` | Foto's per oefening |
+| `public/exercise-gifs/` | GIF-animaties per oefening + `manifest.json` (koppeling oefen-ID → GIF) |
 | `src/App.jsx` | De schermen (wordt stap voor stap opgesplitst) |
 | `gallery.html` | Ontwikkelpagina met alle figuren in start- en eindhouding (`npm run dev`, dan `/gallery.html`) |
 

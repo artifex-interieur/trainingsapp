@@ -3,7 +3,7 @@
      zonder verbinding de bewaarde kopie.
    - Overige bestanden (met hash in de naam, veranderen nooit): eerst de cache.
    Verhoog VERSION als de lijst SHELL verandert (bijvoorbeeld een nieuwe afbeelding). */
-const VERSION = 'pto-v4';
+const VERSION = 'pto-v5';
 const SHELL = [
   './', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png',
   // Oefenafbeeldingen: vooraf bewaard, zodat ze ook zonder bereik in de sportschool zichtbaar zijn.
@@ -39,6 +39,36 @@ const SHELL = [
   './exercises/woodchop.webp',
   './exercises/wu_cross.webp',
   './exercises/wu_roei.webp',
+  // Oefenanimaties (GIF), zie public/exercise-gifs/manifest.json.
+  './exercise-gifs/bb_split.gif',
+  './exercise-gifs/db_complex.gif',
+  './exercise-gifs/db_incline.gif',
+  './exercise-gifs/db_press.gif',
+  './exercise-gifs/db_rdl.gif',
+  './exercise-gifs/db_row.gif',
+  './exercise-gifs/db_split.gif',
+  './exercise-gifs/fr_bil.gif',
+  './exercise-gifs/fr_ham.gif',
+  './exercise-gifs/fr_kuit.gif',
+  './exercise-gifs/fr_quad.gif',
+  './exercise-gifs/fr_rug.gif',
+  './exercise-gifs/goblet.gif',
+  './exercise-gifs/hip_thrust.gif',
+  './exercise-gifs/kll.gif',
+  './exercise-gifs/kll_ham.gif',
+  './exercise-gifs/lat_pull.gif',
+  './exercise-gifs/leg_curl.gif',
+  './exercise-gifs/mwgs.gif',
+  './exercise-gifs/pallof.gif',
+  './exercise-gifs/plank.gif',
+  './exercise-gifs/pulley_row.gif',
+  './exercise-gifs/quadrup.gif',
+  './exercise-gifs/rollout.gif',
+  './exercise-gifs/squat_rot.gif',
+  './exercise-gifs/tabata_cross.gif',
+  './exercise-gifs/wave_fiets.gif',
+  './exercise-gifs/wu_cross.gif',
+  './exercise-gifs/wu_roei.gif',
 ];
 
 self.addEventListener('install', (event) => {

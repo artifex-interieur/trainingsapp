@@ -1,0 +1,146 @@
+{
+  "format": "GIF",
+  "size": "480x480",
+  "frameCount": 16,
+  "frameDurationMs": 90,
+  "loop": true,
+  "note": "Paden zijn relatief aan de app (BASE_URL). Oefeningen met gif = null tonen het bewegende vectorfiguur; de reden staat erbij.",
+  "exercises": [
+    {
+      "id": "fr_quad",
+      "gif": "exercise-gifs/fr_quad.gif"
+    },
+    {
+      "id": "fr_bil",
+      "gif": "exercise-gifs/fr_bil.gif"
+    },
+    {
+      "id": "fr_rug",
+      "gif": "exercise-gifs/fr_rug.gif"
+    },
+    {
+      "id": "fr_ham",
+      "gif": "exercise-gifs/fr_ham.gif"
+    },
+    {
+      "id": "fr_kuit",
+      "gif": "exercise-gifs/fr_kuit.gif"
+    },
+    {
+      "id": "wu_cross",
+      "gif": "exercise-gifs/wu_cross.gif"
+    },
+    {
+      "id": "tabata_cross",
+      "gif": "exercise-gifs/tabata_cross.gif"
+    },
+    {
+      "id": "wu_roei",
+      "gif": "exercise-gifs/wu_roei.gif"
+    },
+    {
+      "id": "wave_fiets",
+      "gif": "exercise-gifs/wave_fiets.gif"
+    },
+    {
+      "id": "groiner",
+      "gif": null,
+      "reason": "knie zakt halverwege door de vloer"
+    },
+    {
+      "id": "kll_ham",
+      "gif": "exercise-gifs/kll_ham.gif"
+    },
+    {
+      "id": "mwgs",
+      "gif": "exercise-gifs/mwgs.gif"
+    },
+    {
+      "id": "squat_rot",
+      "gif": "exercise-gifs/squat_rot.gif"
+    },
+    {
+      "id": "quadrup",
+      "gif": "exercise-gifs/quadrup.gif"
+    },
+    {
+      "id": "kll",
+      "gif": "exercise-gifs/kll.gif"
+    },
+    {
+      "id": "goblet",
+      "gif": "exercise-gifs/goblet.gif"
+    },
+    {
+      "id": "db_incline",
+      "gif": "exercise-gifs/db_incline.gif"
+    },
+    {
+      "id": "hip_thrust",
+      "gif": "exercise-gifs/hip_thrust.gif"
+    },
+    {
+      "id": "pulley_row",
+      "gif": "exercise-gifs/pulley_row.gif"
+    },
+    {
+      "id": "rev_fly",
+      "gif": null,
+      "reason": "romp scheef en één arm los van het lichaam"
+    },
+    {
+      "id": "db_rdl",
+      "gif": "exercise-gifs/db_rdl.gif"
+    },
+    {
+      "id": "db_row",
+      "gif": "exercise-gifs/db_row.gif"
+    },
+    {
+      "id": "db_split",
+      "gif": "exercise-gifs/db_split.gif"
+    },
+    {
+      "id": "bb_split",
+      "gif": "exercise-gifs/bb_split.gif"
+    },
+    {
+      "id": "side_raise",
+      "gif": null,
+      "reason": "toont een front raise (armen naar voren) in plaats van zijwaarts"
+    },
+    {
+      "id": "lat_pull",
+      "gif": "exercise-gifs/lat_pull.gif"
+    },
+    {
+      "id": "leg_curl",
+      "gif": "exercise-gifs/leg_curl.gif"
+    },
+    {
+      "id": "db_press",
+      "gif": "exercise-gifs/db_press.gif"
+    },
+    {
+      "id": "woodchop",
+      "gif": null,
+      "reason": "arm los van het lichaam"
+    },
+    {
+      "id": "db_complex",
+      "gif": "exercise-gifs/db_complex.gif"
+    },
+    {
+      "id": "rollout",
+      "gif": "exercise-gifs/rollout.gif"
+    },
+    {
+      "id": "pallof",
+      "gif": "exercise-gifs/pallof.gif"
+    },
+    {
+      "id": "plank",
+      "gif": "exercise-gifs/plank.gif"
+    }
+  ]
+}
