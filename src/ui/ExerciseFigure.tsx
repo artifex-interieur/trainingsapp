@@ -188,7 +188,10 @@ export const hasFigure = (id: string) => id in FIGURES;
 export default function ExerciseFigure({ id, frame }: { id: string; frame?: 0 | 1 }) {
   const fig = FIGURES[id];
   const reduced = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-  const moving = !!fig?.b && !reduced && frame === undefined;
+  const photo = frame === undefined ? fig?.image : undefined;
+  const [showPhoto, setShowPhoto] = useState(true);
+  const photoMode = !!photo && showPhoto;
+  const moving = !!fig?.b && !reduced && frame === undefined && !photoMode;
   const [playing, setPlaying] = useState(true);
   const t = usePhase(moving, playing);
 
@@ -211,6 +214,23 @@ export default function ExerciseFigure({ id, frame }: { id: string; frame?: 0 | 
   }, [fig, still, end]);
 
   if (!fig || !still) return null;
+
+  const switcher = photo && (
+    <button type="button" className="exfig-switch" onClick={() => setShowPhoto((v) => !v)}>
+      {photoMode ? '▶ Bekijk de beweging' : '◻ Terug naar foto'}
+    </button>
+  );
+
+  if (photoMode) {
+    return (
+      <figure className="exfig exfig-photo">
+        <img src={`${import.meta.env.BASE_URL}exercises/${photo}`} alt={fig.alt} loading="lazy" width={480} height={480} />
+        {switcher}
+        {fig.note && <figcaption>{fig.note}</figcaption>}
+      </figure>
+    );
+  }
+
   const shown = frame !== undefined ? frame : moving ? t : 1;
   const live = fig.b ? placed(fig, mixPose(fig.a, fig.b, shown)) : still;
   const [vx, , vw] = box.split(' ').map(Number);
@@ -230,6 +250,7 @@ export default function ExerciseFigure({ id, frame }: { id: string; frame?: 0 | 
         </svg>
         {moving && !playing && <span className="exfig-play" aria-hidden="true">▶</span>}
       </button>
+      {switcher}
       {fig.note && <figcaption>{fig.note}</figcaption>}
     </figure>
   );

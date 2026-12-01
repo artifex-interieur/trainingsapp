@@ -2,9 +2,29 @@
    - Pagina (navigatie): eerst het netwerk, zodat een nieuwe versie altijd binnenkomt;
      zonder verbinding de bewaarde kopie.
    - Overige bestanden (met hash in de naam, veranderen nooit): eerst de cache.
-   Verhoog VERSION alleen als de lijst SHELL verandert. */
-const VERSION = 'pto-v2';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+   Verhoog VERSION als de lijst SHELL verandert (bijvoorbeeld een nieuwe afbeelding). */
+const VERSION = 'pto-v3';
+const SHELL = [
+  './', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png',
+  // Oefenafbeeldingen: vooraf bewaard, zodat ze ook zonder bereik in de sportschool zichtbaar zijn.
+  './exercises/db_incline.webp',
+  './exercises/db_rdl.webp',
+  './exercises/fr_bil.webp',
+  './exercises/fr_ham.webp',
+  './exercises/fr_kuit.webp',
+  './exercises/fr_quad.webp',
+  './exercises/fr_rug.webp',
+  './exercises/goblet.webp',
+  './exercises/groiner.webp',
+  './exercises/hip_thrust.webp',
+  './exercises/kll.webp',
+  './exercises/kll_ham.webp',
+  './exercises/mwgs.webp',
+  './exercises/quadrup.webp',
+  './exercises/squat_rot.webp',
+  './exercises/wave_fiets.webp',
+  './exercises/wu_cross.webp',
+];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(VERSION).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting()));

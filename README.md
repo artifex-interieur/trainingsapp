@@ -47,13 +47,25 @@ Maak regelmatig een back-up: browsergegevens wissen verwijdert ook je trainingen
   figuur om de animatie te pauzeren. Bij "minder beweging" in je telefooninstellingen zie
   je start- en eindhouding over elkaar.
 
+## Wat er in v0.3 veranderde
+
+- **Afbeelding bij 18 oefeningen** (foamrollen, warming-up, mobiliteit, goblet squat, incline press,
+  hip thrust, romanian deadlift). Tik op **Hoe?**; met **Bekijk de beweging** schakel je naar de
+  animatie. De andere 15 oefeningen tonen het bewegende figuur.
+- Afbeeldingen zijn gegenereerd (480 × 480 webp, samen 348 kB) en worden bij de eerste keer openen
+  vooraf bewaard, zodat ze ook offline zichtbaar zijn. Het zijn uitlegbeelden, geen techniekcontrole:
+  bij de hip thrust ontbreekt bijvoorbeeld de stang.
+- Een afbeelding toevoegen: zet `<id>.webp` in `public/exercises/`, voeg hem toe aan `IMAGES` in
+  `src/ui/exerciseFigures.ts` en aan `SHELL` in `public/sw.js` (en verhoog daar `VERSION`).
+
 ## Structuur
 
 | Map | Inhoud |
 | --- | --- |
 | `src/domain/` | Rekenregels zonder React of opslag, met tests (`trainingEngine.test.ts`) |
 | `src/data/` | Opslag in IndexedDB en controle van back-ups |
-| `src/ui/` | Figuurtekenaar (`ExerciseFigure.tsx`) en houdingen per oefening (`exerciseFigures.ts`) |
+| `src/ui/` | Figuurtekenaar (`ExerciseFigure.tsx`), houdingen en afbeeldingen per oefening (`exerciseFigures.ts`) |
+| `public/exercises/` | Afbeeldingen per oefening |
 | `src/App.jsx` | De schermen (wordt stap voor stap opgesplitst) |
 | `gallery.html` | Ontwikkelpagina met alle figuren in start- en eindhouding (`npm run dev`, dan `/gallery.html`) |
 

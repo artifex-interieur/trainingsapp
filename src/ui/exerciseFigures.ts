@@ -27,6 +27,8 @@ export type Gear =
 
 export interface Figure {
   alt: string;
+  /** Afbeelding in public/exercises/; zonder afbeelding toont de app alleen het bewegende figuur. */
+  image?: string;
   note?: string;
   view?: 'side' | 'front';
   /** Ankerpunt en de hoogte daarvan boven de grond; standaard de voet op de grond. */
@@ -307,3 +309,12 @@ function crossTrainer(alt: string): Figure {
     ],
   };
 }
+
+/* Afbeeldingen (gegenereerd, 480 × 480 webp). De crosstrainer-afbeelding dient voor beide crosstrainer-oefeningen. */
+const IMAGES: Record<string, string> = {
+  fr_quad: 'fr_quad.webp', fr_bil: 'fr_bil.webp', fr_rug: 'fr_rug.webp', fr_ham: 'fr_ham.webp', fr_kuit: 'fr_kuit.webp',
+  wu_cross: 'wu_cross.webp', tabata_cross: 'wu_cross.webp', wave_fiets: 'wave_fiets.webp',
+  groiner: 'groiner.webp', kll_ham: 'kll_ham.webp', mwgs: 'mwgs.webp', squat_rot: 'squat_rot.webp', quadrup: 'quadrup.webp', kll: 'kll.webp',
+  goblet: 'goblet.webp', db_incline: 'db_incline.webp', hip_thrust: 'hip_thrust.webp', db_rdl: 'db_rdl.webp',
+};
+for (const [id, file] of Object.entries(IMAGES)) FIGURES[id].image = file;
