@@ -1,0 +1,66 @@
+# Personal Training OS
+
+Persoonlijke trainingsapp (React + TypeScript + Vite) voor het A/B/C-programma, met
+gewichtsadvies, rust- en intervaltimers, voortgang en een bewegende illustratie per oefening.
+Werkt offline als installeerbare webapp (PWA) op Android.
+
+## Gebruiken
+
+```bash
+npm install
+npm run dev        # ontwikkelen op http://localhost:5173
+npm test           # rekenregels testen (Vitest)
+npm run build      # productieversie in dist/
+```
+
+De map `dist/` (ook meegeleverd in de zip) kan zo op elke https-host: GitHub Pages,
+Cloudflare Pages of Netlify. Paden zijn relatief, dus een submap zoals
+`https://<naam>.github.io/trainingsapp/` werkt ook. Open de site op je telefoon in Chrome
+en kies **Toevoegen aan startscherm**. Na het eerste bezoek werkt de app offline.
+
+## Je gegevens overzetten
+
+De app bewaart alles op je telefoon (IndexedDB, met localStorage als reserve). Een app op
+een ander adres kan de gegevens van je oude HTML-bestand niet zien. Overzetten gaat daarom
+via de back-up:
+
+1. Oude app: **Voortgang → Logboek downloaden als back-up**.
+2. Nieuwe app: **Voortgang → Back-up terugzetten**. Het bestand wordt eerst gecontroleerd.
+
+Maak regelmatig een back-up: browsergegevens wissen verwijdert ook je trainingen.
+
+## Wat er in v0.2 veranderde
+
+- **Gewichtsadvies kijkt alleen naar series op het werkgewicht.** 10 × 12, 10 × 12, 14 × 12
+  geeft nu 14 kg (was 16).
+- **Zonder ingevulde zwaarte gaat het gewicht niet omhoog.**
+- **Oude trainingen tellen weer mee.** Series zonder vinkje maar met ingevulde cijfers
+  (oudere logs) gelden als gedaan; alleen een serie die je bewust uitvinkt telt niet.
+  In v0.1 vielen al je oude trainingen weg en zakte het advies naar het startgewicht.
+- **Herstart- en deloadweken worden beoordeeld op het aantal series van die week.**
+- **Decimale komma** (12,5) wordt overal goed gelezen.
+- **Updates komen aan.** De offline-cache haalt de pagina eerst van het netwerk; v0.1 bleef
+  voor altijd de eerst bewaarde versie tonen.
+- **Offline al na het eerste bezoek**, PNG-iconen (192, 512, maskable) voor Android,
+  relatieve paden.
+- **Illustratie per oefening** (alle 33): tik op **Hoe?** op een oefenkaart. Tik op het
+  figuur om de animatie te pauzeren. Bij "minder beweging" in je telefooninstellingen zie
+  je start- en eindhouding over elkaar.
+
+## Structuur
+
+| Map | Inhoud |
+| --- | --- |
+| `src/domain/` | Rekenregels zonder React of opslag, met tests (`trainingEngine.test.ts`) |
+| `src/data/` | Opslag in IndexedDB en controle van back-ups |
+| `src/ui/` | Figuurtekenaar (`ExerciseFigure.tsx`) en houdingen per oefening (`exerciseFigures.ts`) |
+| `src/App.jsx` | De schermen (wordt stap voor stap opgesplitst) |
+| `gallery.html` | Ontwikkelpagina met alle figuren in start- en eindhouding (`npm run dev`, dan `/gallery.html`) |
+
+## Nog niet af
+
+- De schermen staan nog in één bestand (`App.jsx`, JavaScript).
+- Opslag is nog één blok JSON; het datamodel met aparte tabellen en een snapshot van het
+  voorschrift per training (zie het auditdocument) volgt.
+- De fase volgt nog de kalender, niet het aantal voltooide trainingen.
+- Getest in Chromium op telefoonformaat; nog niet op een echte Samsung.
