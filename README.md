@@ -47,7 +47,30 @@ Maak regelmatig een back-up: browsergegevens wissen verwijdert ook je trainingen
   figuur om de animatie te pauzeren. Bij "minder beweging" in je telefooninstellingen zie
   je start- en eindhouding over elkaar.
 
-## Wat er in v0.6 veranderde: Snowboard Performance
+## Wat er in v0.7 veranderde: Snowboard Performance · gevorderd piste
+
+Het snowboardprogramma is vervangen door een versie voor gevorderde pistesnowboarders
+(ontwerp: `SNOWBOARD-PROGRAMMA` uit ChatGPT, ingebouwd in de bestaande app):
+
+- **2 trainingen per week**, SB-A *Kracht & edge control* en SB-B *Laterale power & conditie*,
+  48–72 uur ertussen. Vervangt twee reguliere trainingen; niet bovenop drie zware krachttrainingen.
+- **8-wekenopbouw** (`src/domain/snowboard.ts`): de snowboardweek telt vanaf je eerste SB-training.
+  Hoofdsets (met RPE) en skater bounds volgen de fasen (week 1–2: 3 sets, week 7: volume omlaag,
+  week 8: taper); fietsintervallen 4 → 5 → 6 → 4 → 2 rondes van 40/80 sec.
+- Op het startscherm: huidige fase, de volledige opbouw en 4 readiness-checks om af te vinken.
+- Bij oefeningen: tempo, RPE, afstand in meters, de landingswaarschuwing bij skater bounds en het
+  alternatief voor de slee (kabelwalk, anders band walk).
+- Weekteller per programma (A/B/C x/3, snowboard x/2); SB-trainingen tellen niet mee in A/B/C.
+- Nieuwe sessies bewaren `programId: "snowboard"` en `snowWeek`; oude logs blijven werken,
+  dezelfde opslagsleutel. S1–S3 (v0.6) staan niet meer in de keuze maar blijven leesbaar in de historie.
+- Bestaande oefeningen hergebruikt (wall sit, step-down, laterale lunge, eenbenige RDL, zijplank,
+  skater), zodat de historie per oefening doorloopt. Nieuw: ankle rocks, squat to stand, balans met
+  reiken, eenbenige calf raise, snap-down, laterale lijnsprongen, laterale slee, laterale kabelwalk,
+  fietsintervallen.
+- Gewichtsadvies kijkt naar het aantal sets dat in díe eerdere training was voorgeschreven.
+- Lange koppen breken af op smalle schermen (bijv. Galaxy S9+, 320 px).
+
+## Wat er in v0.6 veranderde: Snowboard Performance (eerste versie)
 
 Een tweede programma naast het basisschema. Kies op het startscherm **Basis** of **Snowboard**; de
 app onthoudt je keuze en houdt per programma de volgorde bij. Historie, gewichtsadvies en timers

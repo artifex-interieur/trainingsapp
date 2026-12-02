@@ -2,6 +2,7 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import { getStoredValue, setStoredValue, isValidTrainingBackup } from "./data/storage";
 import { suggestProgression, calculateCompletedVolume, isCompletedSet } from "./domain/trainingEngine";
+import { SNOW_PROFILE, SNOW_PROGRESSION, SNOW_READINESS, SNOW_PROGRAM_ID, isSnowSession, snowWeek, snowPhase, snowSets, snowLoadPhase, countThisWeek } from "./domain/snowboard";
 import ExerciseFigure, { hasFigure } from "./ui/ExerciseFigure";
 
 /* ── OEFENINGENBIBLIOTHEEK ─────────────────────────────────
@@ -59,6 +60,15 @@ const LIB = {
   lat_hops:{n:"Laterale hops",k:"interval",c:"Met twee voeten over een lijn heen en weer, korte snelle contacten, knieën licht gebogen. Moe? Kleiner springen, niet slordiger."},
   sl_balance:{n:"Eenbenige balans",k:"bodyweight",side:true,c:"Op een balanskussen of opgevouwen mat, knie licht gebogen. Te makkelijk? Ogen dicht of je hoofd langzaam draaien."},
   air_squat:{n:"Squat zonder gewicht",k:"bodyweight",c:"Rustig tempo, diep en gecontroleerd. In dit circuit telt doorgaan zonder pauze, niet snelheid."},
+  ankle_rocks:{n:"Ankle rocks",k:"mobility",side:true,c:"Hiel blijft op de grond; beweeg je knie gecontroleerd over je tenen naar voren en terug. Enkelmobiliteit voor een lage snowboardhouding."},
+  squat_to_stand:{n:"Squat to stand",k:"mobility",c:"Zak rustig in een diepe squat, pak je tenen vast en strek je knieën zover het comfortabel gaat. Kom rollend omhoog."},
+  sl_reach:{n:"Eenbenige balans met reiken",k:"bodyweight",side:true,c:"Op één been, bekken recht. Reik met je vrije voet gecontroleerd naar voren, opzij en schuin naar achter en kom telkens stabiel terug."},
+  single_leg_calf:{n:"Eenbenige calf raise",k:"strength",start:6,inc:2,side:true,c:"Dumbbell in de hand aan de kant van het werkende been. 2 seconden zakken, krachtig omhoog, enkel recht. Lukken 12 herhalingen niet? Eerst zonder gewicht."},
+  snap_down:{n:"Snap-down naar snowboardhouding",k:"bodyweight",c:"Vanuit hoog op je tenen snel en stil landen in een lage, atletische houding. Remmen in één keer, knieën boven je tenen."},
+  line_hops:{n:"Laterale lijnsprongen",k:"bodyweight",side:true,c:"Kleine snelle sprongen zijwaarts over een lijn. Knie en voet in lijn; stop als je het ritme verliest."},
+  lateral_sled:{n:"Laterale slee",k:"strength",start:20,inc:5,side:true,c:"Zijwaarts slepen met constante spanning, kleine passen en een stabiele, lage snowboardhouding. Gewicht = extra gewicht op de slee."},
+  cable_lateral_walk:{n:"Laterale kabelwalk",k:"strength",start:5,inc:2.5,side:true,c:"Kabel op heuphoogte met lichte spanning, beheerste zijwaartse passen zonder dat je bekken draait."},
+  bike_int:{n:"Fietsintervallen",k:"interval",c:"40 seconden stevig (RPE 8, zwaar maar vol te houden), dan 80 seconden rustig. Geen sprint op maximaal vermogen."},
 };
 
 /* ── PROGRAMMA ─────────────────────────────────────────────
@@ -189,16 +199,65 @@ const SNOW = [
   ]},
 ];
 
-const PROGRAMS = [
-  { key:"base", name:"Basis", flow:"A → B → C", workouts:PROGRAM, plan:{0:"A",2:"B",4:"C"} },
-  { key:"snow", name:"Snowboard", flow:"S1 → S2 → S3", workouts:SNOW, plan:{0:"S1",2:"S2",4:"S3"},
-    note:"Begin 6 tot 8 weken voor je wintersport. Train 2 à 3 keer per week, of combineer: 1× snowboard en 2× basis. Sprongen: weinig herhalingen, perfecte landing. In de laatste week voor vertrek alleen S3, licht." },
+/* ── SNOWBOARD PERFORMANCE · GEVORDERD PISTE ───────────────
+   8 weken, 2 trainingen per week (48–72 uur ertussen), vervangt twee
+   reguliere trainingen. Hoofdsets (rpe) en sprongen (plyo) volgen de
+   8-wekenopbouw uit domain/snowboard.ts; fietsrondes ook.              */
+const SNOWBOARD = [
+  { id:"SB-A", tag:"SA", name:"Snowboard SB-A", focus:"Kracht & edge control", programId:SNOW_PROGRAM_ID, blocks:[
+    { label:"Warming-up", items:[
+      {id:"wu_cross",mins:5,work:30,off:30,rest:0},
+      {id:"ankle_rocks",series:1,reps:10,side:true,rest:0}]},
+    { label:"Mobiliteit & activatie", items:[
+      {id:"squat_to_stand",series:2,reps:6,rest:20},
+      {id:"sl_reach",series:2,reps:5,rest:20}]},
+    { label:"Hoofdkracht", items:[
+      {id:"goblet",series:4,min:5,max:6,rest:120,tempo:"3-1-X",rpe:"7–8",warm:true},
+      {id:"db_rdl",series:3,min:6,max:8,rest:90,tempo:"3-0-1",rpe:"7–8"},
+      {id:"db_split",series:3,min:6,max:8,rest:90,tempo:"3-1-1",rpe:"7–8"}]},
+    { label:"Laterale kracht & controle", items:[
+      {id:"lat_lunge",series:3,reps:8,rest:60,tempo:"2-1-1"},
+      {id:"step_down",series:2,reps:8,rest:45,tempo:"3-1-1"}]},
+    { label:"Beenuithouding", items:[
+      {id:"wall_sit",series:2,secs:45,maxSecs:60,rest:60},
+      {id:"single_leg_calf",series:2,reps:12,rest:30}]},
+    { label:"Romp", items:[{id:"pallof",series:3,reps:10,rest:45}]},
+  ]},
+  { id:"SB-B", tag:"SB", name:"Snowboard SB-B", focus:"Laterale power & conditie", programId:SNOW_PROGRAM_ID, blocks:[
+    { label:"Warming-up", items:[
+      {id:"wu_roei",mins:5,work:30,off:30,rest:0},
+      {id:"ankle_rocks",series:1,reps:8,side:true,rest:0}]},
+    { label:"Landing & coördinatie", items:[
+      {id:"snap_down",series:2,reps:5,rest:30},
+      {id:"sl_reach",series:2,reps:4,rest:20}]},
+    { label:"Laterale explosiviteit", items:[
+      {id:"skater",series:4,reps:4,rest:90,plyo:true,cue:"Kwaliteit boven aantal: land stil en blijf 2 seconden stabiel staan. Stop de serie zodra een landing luid, wankel of slordig wordt."},
+      {id:"line_hops",series:2,reps:10,rest:45}]},
+    { label:"Eenbenige kracht", items:[
+      {id:"sl_rdl",series:3,reps:8,rest:60},
+      {id:"step_down",series:2,reps:8,rest:45,tempo:"3-1-1"}]},
+    { label:"Laterale krachtuithouding", items:[
+      {id:"lateral_sled",series:3,distanceM:15,rest:60,alt:"cable_lateral_walk"},
+      {id:"wall_sit",series:2,secs:30,rest:45}]},
+    { label:"Romp & rotatie", items:[
+      {id:"side_plank",series:2,secs:35,rest:30},
+      {id:"woodchop",series:2,reps:10,rest:45}]},
+    { label:"Herhaald vermogen", items:[{id:"bike_int",rounds:6,work:40,off:80,rest:0,workRpe:8}]},
+  ]},
 ];
-const ALL_WORKOUTS = PROGRAMS.flatMap(p => p.workouts);
+
+const PROGRAMS = [
+  { key:"base", name:"Basis", flow:"A → B → C", workouts:PROGRAM, plan:{0:"A",2:"B",4:"C"}, perWeek:3 },
+  { key:"snow", name:"Snowboard", flow:"SB-A ↔ SB-B", workouts:SNOWBOARD, plan:{0:"SB-A",3:"SB-B"}, perWeek:2 },
+];
+/* S1–S3 (eerste snowboardversie) staan niet meer in de keuze, maar blijven
+   herkenbaar in je historie als je ze ooit gelogd hebt. */
+const ALL_WORKOUTS = [...PROGRAMS.flatMap(p => p.workouts), ...SNOW];
 const findWorkout = id => ALL_WORKOUTS.find(w => w.id === id);
 
 // Voor tests: programma's en bibliotheek controleren zonder de app te starten.
-export { LIB, PROGRAMS };
+export { LIB, PROGRAMS, ALL_WORKOUTS };
+const tagOf = id => (findWorkout(id) || {}).tag || id;
 
 /* ── FASES ─────────────────────────────────────────────────
    Week 1–5 herstart, daarna blokken van 4 opbouwweken + 1 deload. */
@@ -248,26 +307,39 @@ function seriesFor(item, week){
   return base;
 }
 function intervalRounds(item){ return item.rounds || Math.max(1, Math.round(item.mins * 60 / (item.work + item.off))); }
-function prescription(item, week){
+/** Sets voor dit item: snowboardtrainingen volgen hun 8-wekenopbouw, de rest de algemene fase. */
+function setsFor(item, week, sw){
+  return sw ? snowSets(item, sw) : seriesFor(item, week);
+}
+function prescription(item, week, sw){
   const ex = LIB[item.id];
   const side = (item.side || ex.side) ? " per kant" : "";
+  const extra = (item.tempo ? " · tempo " + item.tempo : "") + (item.rpe ? " · RPE " + item.rpe : "");
   if (ex.k === "rolls") return item.rolls + " rollen" + side;
-  if (ex.k === "interval") return intervalRounds(item) + " × " + item.work + " sec op / " + item.off + " sec af";
-  const s = seriesFor(item, week);
+  if (ex.k === "interval") return intervalRounds(item) + " × " + item.work + " sec " + (item.workRpe ? "stevig (RPE " + item.workRpe + ")" : "op") + " / " + item.off + " sec " + (item.workRpe ? "rustig" : "af");
+  const s = setsFor(item, week, sw);
   if (item.complex) return s + " series van " + item.complex;
-  if (item.secs) return s + " × " + item.secs + " sec" + side;
-  if (item.reps) return s + " × " + item.reps + " herhalingen" + side;
+  if (item.distanceM) return s + " × " + item.distanceM + " m" + (side ? " per richting" : "");
+  if (item.secs) return s + " × " + item.secs + (item.maxSecs ? "–" + item.maxSecs : "") + " sec" + side;
+  if (item.reps) return s + " × " + item.reps + " herhalingen" + side + extra;
   const r = item.min === item.max ? item.min : item.min + "–" + item.max;
-  return s + " × " + r + " herhalingen" + side;
+  return s + " × " + r + " herhalingen" + side + extra;
 }
 const nums = (sets, f, parse) => sets.filter(s => s[f] !== "" && s[f] != null).map(s => parse(s[f])).filter(n => !isNaN(n));
 
 /** Gewichtsvoorstel volgens dubbele progressie: eerst herhalingen, dan gewicht. */
-function suggest(item, week, history){
+/** Het item zoals het in een eerdere training was voorgeschreven (sets kunnen per training verschillen). */
+function itemIn(workoutId, exId){
+  const w = findWorkout(workoutId);
+  if (!w) return null;
+  for (const b of w.blocks) for (const it of b.items) if (it.id === exId) return it;
+  return null;
+}
+function suggest(item, week, history, sw){
   const ex = LIB[item.id];
   if (!ex || ex.k !== "strength") return null;
-  return suggestProgression({ item, week, history, exercise: ex, phase: phaseFor(week),
-    setsForSession: session => seriesFor(item, session.week || week) });
+  return suggestProgression({ item, week, history, exercise: ex, phase: sw ? snowLoadPhase(sw) : phaseFor(week),
+    setsForSession: session => setsFor(itemIn(session.workoutId, item.id) || item, session.week || week, session.snowWeek) });
 }
 
 /** Doel voor oefeningen zonder gewicht */
@@ -357,7 +429,7 @@ function App(){
   useEffect(() => {
     STORE.get(KEY).then(raw => {
       if (raw) { try { const s = JSON.parse(raw);
-        const next = { start: s.start || todayISO(), sessions: s.sessions || [], active: s.active || null, program: s.program || "base" };
+        const next = { start: s.start || todayISO(), sessions: s.sessions || [], active: s.active || null, program: s.program || "base", snowChecks: s.snowChecks || {} };
         latest.current = next; setState(next);
       } catch(e){} }
       setLoaded(true);
@@ -397,7 +469,10 @@ function App(){
 
   const start = wid => {
     if (state.active && !confirm("Je hebt nog een onderbroken training. Die gooi je dan weg. Doorgaan?")) return;
-    persist({...state, active:{ workoutId:wid, date:todayISO(), started:new Date().toISOString(), week, block:0, rating:null, log:{} }});
+    const w = findWorkout(wid);
+    const snow = w && w.programId === SNOW_PROGRAM_ID
+      ? { programId: SNOW_PROGRAM_ID, snowWeek: snowWeek(state.sessions, todayISO()) } : {};
+    persist({...state, active:{ workoutId:wid, ...snow, date:todayISO(), started:new Date().toISOString(), week, block:0, rating:null, log:{} }});
     setView("run"); window.scrollTo(0,0);
   };
 
@@ -408,7 +483,8 @@ function App(){
         onResume={() => setView("run")}
         onDiscard={() => { if (confirm("Onderbroken training weggooien?")) persist({...state, active:null}); }}
         onShiftWeek={d => persist({...state, start: addDays(state.start, -7*d)})}
-        onProgram={key => persist({...state, program: key})} />}
+        onProgram={key => persist({...state, program: key})}
+        onCheck={(id, on) => persist({...state, snowChecks: {...(state.snowChecks || {}), [id]: on ? todayISO() : null}})} />}
       {view === "history" && <History state={state}
         onOpen={id => { setDetail(id); setView("detail"); window.scrollTo(0,0); }}
         onDelete={i => { if (confirm("Deze training verwijderen?")) persist({...state, sessions: state.sessions.filter((_,j) => j !== i)}); }}
@@ -428,6 +504,8 @@ const WCOL = {
   S1:{ c:"#2563EB", t:"#E6EEFD", g:"linear-gradient(135deg,#4C8DF6,#1D4ED8)" },
   S2:{ c:"#0891B2", t:"#E0F4F8", g:"linear-gradient(135deg,#22B8D9,#0E7490)" },
   S3:{ c:"#4F46E5", t:"#ECEBFC", g:"linear-gradient(135deg,#7A73F0,#4338CA)" },
+  "SB-A":{ c:"#2563EB", t:"#E6EEFD", g:"linear-gradient(135deg,#4C8DF6,#1D4ED8)" },
+  "SB-B":{ c:"#0891B2", t:"#E0F4F8", g:"linear-gradient(135deg,#22B8D9,#0E7490)" },
 };
 const accentVars = id => { const w = WCOL[id] || WCOL.A; return { "--accent": w.c, "--accent-t": w.t }; };
 
@@ -488,8 +566,57 @@ function Nav({ view, setView }){
   );
 }
 
+/* ── SNOWBOARD: week, opbouw en readiness ──────────────── */
+function SnowPanel({ sessions, checks, onCheck }){
+  const [open, setOpen] = useState(false);
+  const started = sessions.some(isSnowSession);
+  const sw = snowWeek(sessions, todayISO());
+  const ph = snowPhase(sw);
+  return (
+    <div className="card snowpanel">
+      <div style={{display:"flex",alignItems:"baseline",gap:10}}>
+        <span className="pill" style={{background:"#E6EEFD",color:"#1D4ED8"}}>{SNOW_PROFILE.level}</span>
+        <span style={{marginLeft:"auto",fontSize:12.5,color:"var(--mute)",fontWeight:600}}>{started ? "snowboardweek " + sw + " van 8" : "start met SB-A"}</span>
+      </div>
+      <div style={{fontFamily:"'Outfit',sans-serif",fontSize:19,fontWeight:700,margin:"8px 0 4px"}}>{ph.name}</div>
+      <ul className="snowfacts">
+        <li><b>Kracht</b>{ph.strength}</li>
+        <li><b>Power</b>{ph.power}</li>
+        <li><b>Conditie</b>{ph.conditioning}</li>
+      </ul>
+      <p className="snownote">{ph.note}</p>
+      <p className="snowwarn">⚠️ {SNOW_PROFILE.warning} {SNOW_PROFILE.gap}. {SNOW_PROFILE.intensity}</p>
+      <button className="snowmore" onClick={() => setOpen(!open)} aria-expanded={open}>{open ? "Minder tonen" : "Opbouw 8 weken en readiness-checks"}</button>
+      {open && <React.Fragment>
+        <table className="snowtable">
+          <thead><tr><th>Week</th><th>Fase</th><th>Kracht · power · conditie</th></tr></thead>
+          <tbody>{SNOW_PROGRESSION.map(p => {
+            const on = started && sw >= p.weeks[0] && sw <= p.weeks[1];
+            return <tr key={p.name} data-on={on ? 1 : 0}>
+              <td>{p.weeks[0] === p.weeks[1] ? p.weeks[0] : p.weeks[0] + "–" + p.weeks[1]}</td>
+              <td>{p.name}</td>
+              <td>{p.strength} · {p.power} · {p.conditioning}</td>
+            </tr>;
+          })}</tbody>
+        </table>
+        <div className="eyebrow" style={{margin:"14px 0 8px"}}>Readiness-checks (geen medische test)</div>
+        <div style={{display:"grid",gap:8}}>
+          {SNOW_READINESS.map(c => {
+            const done = !!checks[c.id];
+            return <label key={c.id} className="snowcheck" data-on={done ? 1 : 0}>
+              <input type="checkbox" checked={done} onChange={e => onCheck(c.id, e.target.checked)} />
+              <span><b>{c.label}</b>{c.pass}{done && <em> · gehaald {fmtDate(checks[c.id])}</em>}</span>
+            </label>;
+          })}
+        </div>
+        <p className="snownote" style={{marginTop:12}}>Valt je vertrek niet in week 8? Gebruik de taper dan in je laatste 5–7 dagen voor vertrek: geen zware beentraining en geen nieuwe sprongen. Stop bij scherpe pijn of zwelling.</p>
+      </React.Fragment>}
+    </div>
+  );
+}
+
 /* ── VANDAAG ───────────────────────────────────────────── */
-function Home({ state, week, onStart, onResume, onDiscard, onShiftWeek, onProgram }){
+function Home({ state, week, onStart, onResume, onDiscard, onShiftWeek, onProgram, onCheck }){
   const program = PROGRAMS.find(p => p.key === state.program) || PROGRAMS[0];
   const list = program.workouts;
   const dow = new Date().getDay();
@@ -540,14 +667,14 @@ function Home({ state, week, onStart, onResume, onDiscard, onShiftWeek, onProgra
               const isToday = iso === todayISO();
               return (
                 <div key={d} className={(isToday ? "today " : "") + (!s && plannedDay[i] ? "plan" : "")}>
-                  <i style={col ? {background:col.c,color:"#fff"} : null}>{s ? s.workoutId : (plannedDay[i] || "")}</i>{d}
+                  <i style={col ? {background:col.c,color:"#fff"} : null}>{s ? tagOf(s.workoutId) : tagOf(plannedDay[i] || "")}</i>{d}
                 </div>);
             })}
           </div>
         </div>
 
         <div className="stat">
-          <div><b>{weekSessions.length}<span style={{fontSize:15,color:"var(--mute)"}}>/3</span></b><span>deze week</span></div>
+          <div><b>{countThisWeek(state.sessions, list.map(w => w.id), monday)}<span style={{fontSize:15,color:"var(--mute)"}}>/{program.perWeek}</span></b><span>{program.key === "snow" ? "snowboard deze week" : "deze week"}</span></div>
           <div><b>{total}</b><span>totaal</span></div>
           <div><b>{last ? (last.rating || "–") : "–"}</b><span>laatste cijfer</span></div>
         </div>
@@ -574,7 +701,7 @@ function Home({ state, week, onStart, onResume, onDiscard, onShiftWeek, onProgra
                 {p.key === "snow" ? "🏂 " : ""}{p.name}<small>{p.flow}</small>
               </button>)}
           </div>
-          {program.note && <p className="prognote">{program.note}</p>}
+          {program.key === "snow" && <SnowPanel sessions={state.sessions} checks={state.snowChecks || {}} onCheck={onCheck} />}
           <div style={{display:"grid",gap:12}}>
             {list.map(w => {
               const lastW = state.sessions.slice().reverse().find(s => s.workoutId === w.id);
@@ -583,7 +710,7 @@ function Home({ state, week, onStart, onResume, onDiscard, onShiftWeek, onProgra
               return (
                 <div key={w.id} className="card" style={isNext ? {background:col.g,color:"#fff",boxShadow:"0 10px 28px " + col.c + "55"} : null}>
                   <div className="wcard">
-                    <div className="badge" style={isNext ? {background:"rgba(255,255,255,.22)",color:"#fff"} : {background:col.t,color:col.c}}>{w.id}</div>
+                    <div className="badge" style={isNext ? {background:"rgba(255,255,255,.22)",color:"#fff"} : {background:col.t,color:col.c}}>{tagOf(w.id)}</div>
                     <div style={{flex:1}}>
                       {isNext && <div style={{fontSize:11,fontWeight:700,letterSpacing:".1em",textTransform:"uppercase",opacity:.85}}>Volgende</div>}
                       <div style={{fontFamily:"'Outfit',sans-serif",fontSize:19,fontWeight:700}}>{w.focus}</div>
@@ -612,6 +739,7 @@ function Home({ state, week, onStart, onResume, onDiscard, onShiftWeek, onProgra
 function Runner({ session, week, history, onChange, onQuit, onFinish }){
   const workout = findWorkout(session.workoutId) || PROGRAM[0];
   const blocks = workout.blocks;
+  const sw = session.snowWeek;   // alleen gezet bij snowboardtrainingen
   const [rest, setRest] = useState(null); // {end,total}
   const [showFinish, setShowFinish] = useState(false);
   const isLast = session.block >= blocks.length - 1;
@@ -652,7 +780,7 @@ function Runner({ session, week, history, onChange, onQuit, onFinish }){
           <div className="eyebrow" style={{color:col.c}}>{workout.name} · blok {session.block+1}/{blocks.length}</div>
           <h1>{block.label}</h1>
         </div>
-        <div className="badge" style={{width:44,height:44,borderRadius:14,fontSize:22,background:col.g,color:"#fff"}}>{workout.id}</div>
+        <div className="badge" style={{width:44,height:44,borderRadius:14,fontSize:22,background:col.g,color:"#fff"}}>{tagOf(workout.id)}</div>
       </div>
 
       <div style={{display:"flex",gap:5,padding:"4px 18px 8px"}}>
@@ -669,7 +797,8 @@ function Runner({ session, week, history, onChange, onQuit, onFinish }){
             <strong style={{color:col.c}}>Superset</strong> — wissel af tussen de twee oefeningen. Eén gewicht voor alle series. Na elke ✓ start de rusttimer.
           </div>}
         {block.items.map(item =>
-          <ExerciseCard key={item.id} item={item} week={week} history={history}
+          <ExerciseCard key={item.id} item={item.id === "bike_int" && sw ? {...item, rounds: snowPhase(sw).bikeRounds} : item}
+            week={week} sw={sw} history={history}
             entry={session.log[item.id]}
             onSet={patch => setEntry(item.id, patch)}
             onRest={() => startRest(item.rest || 0)} />)}
@@ -766,13 +895,13 @@ function IntervalTimer({ item, onDone }){
 }
 
 /* ── OEFENINGKAART ─────────────────────────────────────── */
-function ExerciseCard({ item, week, history, entry, onSet, onRest }){
+function ExerciseCard({ item, week, sw, history, entry, onSet, onRest }){
   const ex = LIB[item.id];
   const [open, setOpen] = useState(false);
-  const sugg = suggest(item, week, history);
+  const sugg = suggest(item, week, history, sw);
   const bwTarget = ex.k === "bodyweight" ? targetBW(item, history) : null;
   const prev = lastPerformance(item.id, history);
-  const nSets = seriesFor(item, week) || 1;
+  const nSets = setsFor(item, week, sw) || 1;
   const logsWeight = ex.k === "strength";
   const logsReps = ex.k === "strength" || ex.k === "bodyweight";
   const isMob = ex.k === "mobility";
@@ -787,7 +916,7 @@ function ExerciseCard({ item, week, history, entry, onSet, onRest }){
   const put = patch => onSet(Object.assign({ sets, diff, note }, patch));
   const update = (i, field, val) => put({ sets: sets.map((s,j) => j === i ? {...s, [field]:val} : s) });
 
-  const target = item.secs || item.max || item.reps || "";
+  const target = item.secs || item.distanceM || item.max || item.reps || "";
   const kgPh = i => {
     if (!logsWeight) return "";
     for (let j = i-1; j >= 0; j--) if (sets[j].kg !== "") return sets[j].kg;   // zelfde gewicht als vorige serie
@@ -825,7 +954,7 @@ function ExerciseCard({ item, week, history, entry, onSet, onRest }){
           </span>
           <h2>{ex.n}</h2>
           <div className="sub" style={{fontSize:13.5,marginTop:5}}>
-            {prescription(item, week)}{item.rest ? " · rust " + item.rest + " sec" : ""}
+            {prescription(item, week, sw)}{item.rest ? " · rust " + item.rest + " sec" : ""}
           </div>
         </div>
         <button className="howto-toggle" data-on={open ? 1 : 0} onClick={() => setOpen(!open)} aria-expanded={open} aria-label={open ? "Uitleg sluiten" : "Uitleg en afbeelding tonen"}>
@@ -854,7 +983,10 @@ function ExerciseCard({ item, week, history, entry, onSet, onRest }){
             </div>}
         </div>}
 
-      {item.warm && sugg && !phaseFor(week).deload &&
+      {item.cue && <div className="hint">⚠️ {item.cue}</div>}
+      {item.alt && LIB[item.alt] &&
+        <div className="hint">Geen slee? Doe {LIB[item.alt].n.toLowerCase()} ({LIB[item.alt].c.split(".")[0].toLowerCase()}). Ook geen kabel? Dan de laterale band walk.</div>}
+      {item.warm && sugg && !(sw ? snowLoadPhase(sw) : phaseFor(week)).deload &&
         <div className="hint">🔥 Eerst 1 opwarmserie: 8 herhalingen op ±{fmtKg(Math.max(ex.inc, roundTo(sugg.kg*0.5, ex.inc)))} kg. Telt niet mee.</div>}
 
       {logsReps &&
@@ -878,7 +1010,7 @@ function ExerciseCard({ item, week, history, entry, onSet, onRest }){
                   <div className={"field" + (beat ? " beat" : "")}>
                     <input type="number" inputMode="numeric" value={s.reps} placeholder={repPh(i)}
                       onChange={e => update(i,"reps",e.target.value)} aria-label={"Serie " + (i+1) + " herhalingen"} />
-                    <span className="unit">{item.secs ? "sec" : "hh"}</span>
+                    <span className="unit">{item.secs ? "sec" : item.distanceM ? "m" : "hh"}</span>
                   </div>
                   <button className="check" data-on={s.done?1:0} onClick={() => tick(i)} aria-label={"Serie " + (i+1) + " klaar"}>✓</button>
                 </div>);
@@ -1070,7 +1202,7 @@ function History({ state, onOpen, onDelete, onImport }){
               return (
                 <div key={i} className="card">
                   <div style={{display:"flex",alignItems:"center",gap:12}}>
-                    <div className="badge" style={{width:44,height:44,borderRadius:14,fontSize:20,background:col.t,color:col.c}}>{s.workoutId}</div>
+                    <div className="badge" style={{width:44,height:44,borderRadius:14,fontSize:20,background:col.t,color:col.c}}>{tagOf(s.workoutId)}</div>
                     <div style={{flex:1}}>
                       <div style={{fontSize:15,fontWeight:700}}>{w.focus}</div>
                       <div style={{fontSize:13,color:"var(--mute)",marginTop:3}}>

@@ -141,6 +141,11 @@
     {
       "id": "plank",
       "gif": "exercise-gifs/plank.gif"
+    },
+    {
+      "id": "bike_int",
+      "gif": "exercise-gifs/wave_fiets.gif",
+      "note": "zelfde beweging als wave_fiets"
     }
   ]
 }

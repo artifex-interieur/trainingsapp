@@ -372,6 +372,60 @@ export const FIGURES: Record<string, Figure> = {
     a: { t: -90, ua: 0, fa: 0, th: 92, sh: 88 },
     b: { t: -55, ua: 10, fa: 10, th: 5, sh: 112 },
   },
+  /* ── Snowboard Performance · gevorderd piste ─ */
+  ankle_rocks: {
+    alt: 'Halfgeknield, voorste voet plat: knie gecontroleerd over je tenen naar voren en terug',
+    a: { t: -90, ua: 60, fa: 30, th: 0, sh: 90, th2: 90, sh2: 180 },
+    b: { t: -90, ua: 60, fa: 30, th: 10, sh: 115, th2: 92, sh2: 180 },
+  },
+  squat_to_stand: {
+    alt: 'Diep in de hurk je tenen vastpakken en dan je knieën strekken terwijl je de tenen vasthoudt',
+    a: { t: -40, ua: 100, fa: 90, th: 0, sh: 110 },
+    b: { t: 25, ua: 110, fa: 100, th: 80, sh: 95 },
+  },
+  sl_reach: {
+    alt: 'Op één been, de vrije voet reikt gecontroleerd naar voren en daarna naar achteren',
+    a: { t: -85, ua: 10, fa: 0, th: 85, sh: 95, th2: 40, sh2: 60 },
+    b: { t: -70, ua: 10, fa: 0, th: 75, sh: 100, th2: 135, sh2: 120 },
+  },
+  single_leg_calf: {
+    alt: 'Op één been met een dumbbell: langzaam op je hiel zakken en krachtig op je tenen komen',
+    a: { t: -90, ua: 90, fa: 90, th: 90, sh: 90, th2: 95, sh2: 160 },
+    b: { t: -90, ua: 90, fa: 90, th: 90, sh: 90, th2: 95, sh2: 160, ft: 50, lift: 6 },
+    gear: [db()],
+  },
+  snap_down: {
+    alt: 'Vanuit hoog op je tenen met armen omhoog snel en stil landen in een lage snowboardhouding',
+    a: { t: -90, ua: -95, fa: -95, th: 90, sh: 90, ft: 50, ft2: 50, lift: 6 },
+    b: { t: -55, ua: 60, fa: 40, th: 25, sh: 110 },
+  },
+  line_hops: {
+    alt: 'Vooraanzicht: met twee voeten kleine, snelle sprongen zijwaarts over een lijn',
+    view: 'front',
+    a: { t: -90, ua: 70, fa: 60, th: 86, sh: 94 },
+    b: { t: -90, ua: 70, fa: 60, th: 86, sh: 94, lift: 8, shift: 24 },
+  },
+  lateral_sled: {
+    alt: 'Vooraanzicht: in een lage brede houding zijwaarts stappen en de slee aan een band meetrekken',
+    view: 'front',
+    a: { t: -90, ua: 40, fa: 10, ua2: 60, fa2: 20, th: 70, sh: 75 },
+    b: { t: -90, ua: 40, fa: 10, ua2: 60, fa2: 20, th: 55, sh: 95, th2: 115, sh2: 100 },
+    gear: [
+      { k: 'box', at: { j: 'a', dy: -12 }, x1: 64, x2: 98 },
+      { k: 'cable', from: { j: 'a', dx: 66, dy: -8 }, to: { j: 'w' } },
+    ],
+  },
+  cable_lateral_walk: {
+    alt: 'Vooraanzicht: kabel op heuphoogte, met lichte spanning beheerst zijwaarts stappen',
+    view: 'front',
+    a: { t: -90, ua: 110, fa: -120, ua2: 70, fa2: -60, th: 70, sh: 75 },
+    b: { t: -90, ua: 110, fa: -120, ua2: 70, fa2: -60, th: 55, sh: 95, th2: 115, sh2: 100 },
+    gear: [
+      { k: 'line', p1: { j: 'a', dx: 84, dy: 0 }, p2: { j: 'a', dx: 84, dy: -110 }, w: 4 },
+      { k: 'cable', from: { j: 'a', dx: 84, dy: -60 }, to: { j: 'w' } },
+      { k: 'handle', at: { j: 'w' } },
+    ],
+  },
 };
 
 function crossTrainer(alt: string): Figure {
@@ -402,3 +456,6 @@ const IMAGES: Record<string, string> = {
   plank: 'plank.webp', woodchop: 'woodchop.webp', wu_roei: 'wu_roei.webp',
 };
 for (const [id, file] of Object.entries(IMAGES)) FIGURES[id].image = file;
+
+/* Fietsintervallen gebruiken het fietsfiguur en de fietsfoto. */
+FIGURES.bike_int = { ...FIGURES.wave_fiets, alt: 'Op de hometrainer: 40 seconden stevig trappen, 80 seconden rustig', image: 'wave_fiets.webp' };

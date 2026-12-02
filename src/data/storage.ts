@@ -89,8 +89,8 @@ export function isValidTrainingBackup(value: unknown): value is TrainingBackup {
   return candidate.sessions.every((session) => {
     if (!session || typeof session !== 'object') return false;
     const item = session as Record<string, unknown>;
-    // Training-ID's: A/B/C (basis), S1–S3 (snowboard); toekomstige programma's volgen hetzelfde patroon.
-    if (typeof item.date !== 'string' || typeof item.workoutId !== 'string' || !/^[A-Z][A-Z0-9]{0,7}$/.test(item.workoutId)) return false;
+    // Training-ID's: A/B/C (basis), SB-A/SB-B (snowboard), S1–S3 (eerdere snowboardversie).
+    if (typeof item.date !== 'string' || typeof item.workoutId !== 'string' || !/^[A-Z][A-Z0-9-]{0,7}$/.test(item.workoutId)) return false;
     if (!item.log || typeof item.log !== 'object' || Array.isArray(item.log)) return false;
     return Object.values(item.log as Record<string, unknown>).every((entry) =>
       !!entry && typeof entry === 'object' && Array.isArray((entry as Record<string, unknown>).sets));

@@ -147,3 +147,26 @@ hr.sep{border:none;border-top:1.5px dashed var(--paperline);margin:14px 0}
 .progtabs button small{display:block;font-family:'Inter',sans-serif;font-size:11px;font-weight:600;opacity:.8;margin-top:2px}
 .progtabs button[data-on="1"]{background:var(--chalk);color:#fff}
 .prognote{margin:0 2px 12px;font-size:13px;line-height:1.55;color:#55515C;background:#E6EEFD;border-radius:14px;padding:10px 12px}
+
+/* ── Snowboardpaneel ───────────────────────────────── */
+.snowpanel{margin-bottom:12px;border:1.5px solid #CFDDFB}
+.snowfacts{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px;font-size:13px;color:#55515C}
+.snowfacts b{display:inline-block;min-width:68px;color:var(--chalk)}
+.snownote{margin:10px 0 0;font-size:12.5px;line-height:1.5;color:#55515C}
+.snowwarn{margin:10px 0 0;font-size:12.5px;line-height:1.5;color:#6B5A2E;background:#FFF6DC;border-radius:12px;padding:9px 11px}
+.snowmore{margin-top:10px;font-size:13px;font-weight:700;color:#1D4ED8;padding:6px 0}
+.snowtable{width:100%;border-collapse:collapse;margin-top:8px;font-size:12px;line-height:1.4}
+.snowtable th{text-align:left;color:var(--mute);font-weight:600;padding:6px 4px;border-bottom:1px solid var(--line)}
+.snowtable td{padding:7px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+.snowtable td:first-child{white-space:nowrap;font-weight:700}
+.snowtable tr[data-on="1"] td{background:#E6EEFD}
+.snowcheck{display:flex;gap:10px;align-items:flex-start;background:var(--soft);border-radius:12px;padding:10px;font-size:12.5px;line-height:1.45;color:#55515C;cursor:pointer}
+.snowcheck input{width:20px;height:20px;margin:1px 0 0;accent-color:#2563EB;flex-shrink:0}
+.snowcheck b{display:block;color:var(--chalk);font-size:13px}
+.snowcheck[data-on="1"]{background:#E3F5EA}
+
+/* Lange koppen (bijv. "Krachtuithouding") mogen niet breder worden dan het scherm. */
+.bar > div{min-width:0}
+.bar h1{font-size:clamp(23px,7.6vw,30px);overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
+.page h2{overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
+.page > div:first-child > div{min-width:0}
