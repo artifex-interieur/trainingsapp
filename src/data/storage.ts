@@ -78,7 +78,7 @@ export async function setStoredValue(key: string, value: string): Promise<boolea
 
 export interface TrainingBackup {
   start?: string;
-  sessions: Array<{ date: string; workoutId: 'A' | 'B' | 'C'; log: Record<string, { sets: unknown[] }> }>;
+  sessions: Array<{ date: string; workoutId: string; log: Record<string, { sets: unknown[] }> }>;
   active?: unknown;
 }
 
@@ -89,7 +89,8 @@ export function isValidTrainingBackup(value: unknown): value is TrainingBackup {
   return candidate.sessions.every((session) => {
     if (!session || typeof session !== 'object') return false;
     const item = session as Record<string, unknown>;
-    if (typeof item.date !== 'string' || !['A', 'B', 'C'].includes(String(item.workoutId))) return false;
+    // Training-ID's: A/B/C (basis), S1–S3 (snowboard); toekomstige programma's volgen hetzelfde patroon.
+    if (typeof item.date !== 'string' || typeof item.workoutId !== 'string' || !/^[A-Z][A-Z0-9]{0,7}$/.test(item.workoutId)) return false;
     if (!item.log || typeof item.log !== 'object' || Array.isArray(item.log)) return false;
     return Object.values(item.log as Record<string, unknown>).every((entry) =>
       !!entry && typeof entry === 'object' && Array.isArray((entry as Record<string, unknown>).sets));

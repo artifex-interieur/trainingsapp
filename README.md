@@ -47,6 +47,24 @@ Maak regelmatig een back-up: browsergegevens wissen verwijdert ook je trainingen
   figuur om de animatie te pauzeren. Bij "minder beweging" in je telefooninstellingen zie
   je start- en eindhouding over elkaar.
 
+## Wat er in v0.6 veranderde: Snowboard Performance
+
+Een tweede programma naast het basisschema. Kies op het startscherm **Basis** of **Snowboard**; de
+app onthoudt je keuze en houdt per programma de volgorde bij. Historie, gewichtsadvies en timers
+werken voor beide programma's hetzelfde.
+
+Doel: prestaties op de piste, geen spiermassa. Begin 6 tot 8 weken voor je wintersport, 2 à 3 keer
+per week (of 1× snowboard + 2× basis). Laatste week voor vertrek: alleen S3, licht.
+
+| Training | Focus | Kern |
+| --- | --- | --- |
+| S1 | Eenbenige kracht & romp | split squat, eenbenige RDL, laterale lunge, step-down, pallof, zijplank, wall sit |
+| S2 | Explosief & lateraal | band walk, squat jump, skater jump, goblet squat, RDL, woodchop, dead bug, laterale hops |
+| S3 | Uithouding & balans | eenbenige balans, circuit (squats, band walk, wall sit), barbell split squat, rollout, fiets 6 × 40/20 |
+
+12 nieuwe oefeningen, elk met een bewegend figuur (nog zonder foto of GIF). `src/programs.test.ts`
+controleert dat elke oefening in elk programma bestaat, een figuur heeft en een geldig voorschrift.
+
 ## Wat er in v0.5 veranderde
 
 - **GIF-animaties** (`public/exercise-gifs/`, gekoppeld via `manifest.json`) vervangen het bewegende

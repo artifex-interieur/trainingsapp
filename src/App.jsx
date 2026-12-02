@@ -45,6 +45,20 @@ const LIB = {
   rollout:{n:"Swissball roll out knee",k:"bodyweight",c:"Bal wegrollen tot je onderrug wil doorzakken, niet verder."},
   pallof:{n:"Pallof press",k:"bodyweight",side:true,c:"Duw recht vooruit en laat je romp niet meedraaien."},
   plank:{n:"Plank",k:"bodyweight",c:"Billen aanknijpen, ribben omlaag. Kwaliteit boven tijd."},
+
+  /* Snowboard Performance */
+  sl_rdl:{n:"Eenbenige romanian deadlift",k:"strength",start:8,inc:2,side:true,c:"Staand been licht gebogen, heup naar achter tot romp en achterste been één lijn vormen. Bekken blijft recht: dit is balans en kracht op één kant van je board."},
+  lat_lunge:{n:"Laterale lunge met dumbbell",k:"strength",start:8,inc:2,side:true,c:"Grote stap opzij, zak over dat been, het andere been blijft gestrekt en beide voeten plat. Knie boven je tenen, borst omhoog: dezelfde lijn als een diepe carve."},
+  step_down:{n:"Step-down vanaf verhoging",k:"bodyweight",side:true,c:"Op een step of bank van ongeveer 20 cm. In 3 tellen zakken tot je hiel de grond tikt, knie blijft boven je tweede teen. Traint de controle die je nodig hebt bij landingen en hobbels."},
+  side_plank:{n:"Zijplank",k:"bodyweight",side:true,c:"Heup omhoog, lichaam in één lijn, bekken stil. Zo blijft je romp stabiel terwijl je benen op het board werken."},
+  wall_sit:{n:"Wall sit",k:"bodyweight",c:"Bovenbenen horizontaal, gewicht op je hielen, rustig doorademen. Dit is je snowboardhouding: wennen aan het branden in je bovenbenen."},
+  band_walk:{n:"Laterale band walk",k:"bodyweight",side:true,c:"Mini-band net boven je knieën, half gebogen. Kleine stappen opzij, knieën blijven naar buiten duwen. Activeert je bilspieren voor stabiele knieën."},
+  squat_jump:{n:"Squat jump",k:"bodyweight",c:"Explosief omhoog, zacht en stil landen: heup naar achter, knieën boven je tenen. Stop de serie zodra de landing slordig wordt."},
+  skater:{n:"Skater jump",k:"bodyweight",side:true,c:"Zijwaarts afzetten, op één been landen en 2 tellen stilstaan. De afstand mag groeien zolang je landing stabiel blijft."},
+  dead_bug:{n:"Dead bug",k:"bodyweight",side:true,c:"Onderrug blijft tegen de grond. Langzaam tegengestelde arm en been uitstrekken en uitademen: romp stil terwijl armen en benen bewegen."},
+  lat_hops:{n:"Laterale hops",k:"interval",c:"Met twee voeten over een lijn heen en weer, korte snelle contacten, knieën licht gebogen. Moe? Kleiner springen, niet slordiger."},
+  sl_balance:{n:"Eenbenige balans",k:"bodyweight",side:true,c:"Op een balanskussen of opgevouwen mat, knie licht gebogen. Te makkelijk? Ogen dicht of je hoofd langzaam draaien."},
+  air_squat:{n:"Squat zonder gewicht",k:"bodyweight",c:"Rustig tempo, diep en gecontroleerd. In dit circuit telt doorgaan zonder pauze, niet snelheid."},
 };
 
 /* ── PROGRAMMA ─────────────────────────────────────────────
@@ -113,7 +127,78 @@ const PROGRAM = [
   ]},
 ];
 
-const WEEKPLAN = {1:"A",3:"B",5:"C"};
+/* ── SNOWBOARD PERFORMANCE ─────────────────────────────────
+   Doel: prestaties op de piste, geen spiermassa. Vijf eigenschappen:
+   uithoudingsvermogen bovenbenen · eenbenige kracht · explosief en lateraal ·
+   romp en rotatiecontrole · balans. Weinig herhalingen bij sprongen (kwaliteit),
+   veel herhalingen en isometrie voor uithouding.                              */
+const SNOW = [
+  { id:"S1", name:"Snowboard S1", focus:"Eenbenige kracht & romp", blocks:[
+    { label:"Foamrollen", items:[
+      {id:"fr_quad",rolls:10,side:true,rest:0},
+      {id:"fr_bil",rolls:10,side:true,rest:0}]},
+    { label:"Warming-up", items:[{id:"wu_cross",mins:4,work:20,off:20,rest:20}]},
+    { label:"Mobiliteit", items:[
+      {id:"mwgs",series:2,reps:5,side:true,rest:0},
+      {id:"squat_rot",series:2,reps:5,side:true,rest:0}]},
+    { label:"Kracht", items:[
+      {id:"db_split",series:3,min:6,max:10,rest:75,warm:true},
+      {id:"sl_rdl",series:3,min:8,max:10,rest:75}]},
+    { label:"Kracht", items:[
+      {id:"lat_lunge",series:3,min:6,max:8,rest:60},
+      {id:"step_down",series:3,min:6,max:10,rest:60}]},
+    { label:"Romp", items:[
+      {id:"pallof",series:3,min:10,max:12,rest:30},
+      {id:"side_plank",series:2,secs:30,rest:30}]},
+    { label:"Finisher", items:[{id:"wall_sit",series:3,secs:45,rest:45}]},
+  ]},
+  { id:"S2", name:"Snowboard S2", focus:"Explosief & lateraal", blocks:[
+    { label:"Foamrollen", items:[
+      {id:"fr_quad",rolls:10,side:true,rest:0},
+      {id:"fr_kuit",rolls:10,side:true,rest:0}]},
+    { label:"Warming-up", items:[{id:"wave_fiets",mins:4,work:30,off:30,rest:20}]},
+    { label:"Activatie", items:[
+      {id:"band_walk",series:2,reps:12,rest:0},
+      {id:"kll",series:2,reps:6,side:true,rest:0}]},
+    { label:"Explosief", items:[
+      {id:"squat_jump",series:4,reps:5,rest:60},
+      {id:"skater",series:4,reps:6,rest:60}]},
+    { label:"Kracht", items:[
+      {id:"goblet",series:3,min:8,max:10,rest:60,warm:true},
+      {id:"db_rdl",series:3,min:8,max:10,rest:60}]},
+    { label:"Romp", items:[
+      {id:"woodchop",series:2,min:10,max:12,rest:30},
+      {id:"dead_bug",series:2,reps:8,rest:30}]},
+    { label:"Finisher", items:[{id:"lat_hops",rounds:6,work:20,off:40,rest:0}]},
+  ]},
+  { id:"S3", name:"Snowboard S3", focus:"Uithouding & balans", blocks:[
+    { label:"Foamrollen", items:[
+      {id:"fr_quad",rolls:10,side:true,rest:0},
+      {id:"fr_ham",rolls:10,side:true,rest:0}]},
+    { label:"Warming-up", items:[{id:"wu_roei",mins:4,work:30,off:30,rest:20}]},
+    { label:"Balans", items:[{id:"sl_balance",series:3,secs:30,rest:15}]},
+    { label:"Benen-uithouding", items:[
+      {id:"air_squat",series:3,reps:20,rest:15},
+      {id:"band_walk",series:3,reps:15,rest:15},
+      {id:"wall_sit",series:3,secs:60,rest:90}]},
+    { label:"Kracht", items:[{id:"bb_split",series:3,min:10,max:12,rest:60,warm:true}]},
+    { label:"Romp", items:[
+      {id:"rollout",series:2,min:6,max:8,rest:30},
+      {id:"side_plank",series:2,secs:30,rest:30}]},
+    { label:"Finisher", items:[{id:"wave_fiets",mins:6,work:40,off:20,rest:0}]},
+  ]},
+];
+
+const PROGRAMS = [
+  { key:"base", name:"Basis", flow:"A → B → C", workouts:PROGRAM, plan:{0:"A",2:"B",4:"C"} },
+  { key:"snow", name:"Snowboard", flow:"S1 → S2 → S3", workouts:SNOW, plan:{0:"S1",2:"S2",4:"S3"},
+    note:"Begin 6 tot 8 weken voor je wintersport. Train 2 à 3 keer per week, of combineer: 1× snowboard en 2× basis. Sprongen: weinig herhalingen, perfecte landing. In de laatste week voor vertrek alleen S3, licht." },
+];
+const ALL_WORKOUTS = PROGRAMS.flatMap(p => p.workouts);
+const findWorkout = id => ALL_WORKOUTS.find(w => w.id === id);
+
+// Voor tests: programma's en bibliotheek controleren zonder de app te starten.
+export { LIB, PROGRAMS };
 
 /* ── FASES ─────────────────────────────────────────────────
    Week 1–5 herstart, daarna blokken van 4 opbouwweken + 1 deload. */
@@ -170,7 +255,7 @@ function prescription(item, week){
   if (ex.k === "interval") return intervalRounds(item) + " × " + item.work + " sec op / " + item.off + " sec af";
   const s = seriesFor(item, week);
   if (item.complex) return s + " series van " + item.complex;
-  if (item.secs) return s + " × " + item.secs + " sec";
+  if (item.secs) return s + " × " + item.secs + " sec" + side;
   if (item.reps) return s + " × " + item.reps + " herhalingen" + side;
   const r = item.min === item.max ? item.min : item.min + "–" + item.max;
   return s + " × " + r + " herhalingen" + side;
@@ -263,7 +348,7 @@ function useWakeLock(){
 /* ── APP ───────────────────────────────────────────────── */
 function App(){
   const [loaded, setLoaded] = useState(false);
-  const [state, setState] = useState({ start: todayISO(), sessions: [], active: null });
+  const [state, setState] = useState({ start: todayISO(), sessions: [], active: null, program: "base" });
   const [view, setView] = useState("home");
   const [detail, setDetail] = useState(null);
   const saveTimer = useRef(null);
@@ -272,7 +357,7 @@ function App(){
   useEffect(() => {
     STORE.get(KEY).then(raw => {
       if (raw) { try { const s = JSON.parse(raw);
-        const next = { start: s.start || todayISO(), sessions: s.sessions || [], active: s.active || null };
+        const next = { start: s.start || todayISO(), sessions: s.sessions || [], active: s.active || null, program: s.program || "base" };
         latest.current = next; setState(next);
       } catch(e){} }
       setLoaded(true);
@@ -322,7 +407,8 @@ function App(){
         onStart={start}
         onResume={() => setView("run")}
         onDiscard={() => { if (confirm("Onderbroken training weggooien?")) persist({...state, active:null}); }}
-        onShiftWeek={d => persist({...state, start: addDays(state.start, -7*d)})} />}
+        onShiftWeek={d => persist({...state, start: addDays(state.start, -7*d)})}
+        onProgram={key => persist({...state, program: key})} />}
       {view === "history" && <History state={state}
         onOpen={id => { setDetail(id); setView("detail"); window.scrollTo(0,0); }}
         onDelete={i => { if (confirm("Deze training verwijderen?")) persist({...state, sessions: state.sessions.filter((_,j) => j !== i)}); }}
@@ -339,6 +425,9 @@ const WCOL = {
   A:{ c:"#FF6B4A", t:"#FFEDE7", g:"linear-gradient(135deg,#FF8A5B,#FF5A5F)" },
   B:{ c:"#7B5CFF", t:"#EFEAFF", g:"linear-gradient(135deg,#9A7BFF,#6A4CF5)" },
   C:{ c:"#0FB5A0", t:"#E1F6F2", g:"linear-gradient(135deg,#2BCBB4,#0A9E8C)" },
+  S1:{ c:"#2563EB", t:"#E6EEFD", g:"linear-gradient(135deg,#4C8DF6,#1D4ED8)" },
+  S2:{ c:"#0891B2", t:"#E0F4F8", g:"linear-gradient(135deg,#22B8D9,#0E7490)" },
+  S3:{ c:"#4F46E5", t:"#ECEBFC", g:"linear-gradient(135deg,#7A73F0,#4338CA)" },
 };
 const accentVars = id => { const w = WCOL[id] || WCOL.A; return { "--accent": w.c, "--accent-t": w.t }; };
 
@@ -400,12 +489,15 @@ function Nav({ view, setView }){
 }
 
 /* ── VANDAAG ───────────────────────────────────────────── */
-function Home({ state, week, onStart, onResume, onDiscard, onShiftWeek }){
+function Home({ state, week, onStart, onResume, onDiscard, onShiftWeek, onProgram }){
+  const program = PROGRAMS.find(p => p.key === state.program) || PROGRAMS[0];
+  const list = program.workouts;
   const dow = new Date().getDay();
   const ph = phaseFor(week);
   const last = state.sessions[state.sessions.length-1];
-  const nextIdx = last ? (PROGRAM.findIndex(p => p.id === last.workoutId) + 1) % PROGRAM.length : 0;
-  const nextId = PROGRAM[nextIdx].id;
+  const lastHere = state.sessions.filter(s => list.some(w => w.id === s.workoutId)).slice(-1)[0];
+  const nextIdx = lastHere ? (list.findIndex(w => w.id === lastHere.workoutId) + 1) % list.length : 0;
+  const nextId = list[nextIdx].id;
   const monday = addDays(todayISO(), -((dow + 6) % 7));
   const weekSessions = state.sessions.filter(s => s.date >= monday);
   const total = state.sessions.length;
@@ -413,7 +505,7 @@ function Home({ state, week, onStart, onResume, onDiscard, onShiftWeek }){
   const phaseWeek = week <= 5 ? week : ph.deload ? 1 : ((week - 6) % 5) + 1;
   const phaseLen = week <= 5 ? 5 : ph.deload ? 1 : 4;
   const days = ["ma","di","wo","do","vr","za","zo"];
-  const plannedDay = { 0:"A", 2:"B", 4:"C" };
+  const plannedDay = program.plan;
 
   return (
     <React.Fragment>
@@ -461,7 +553,7 @@ function Home({ state, week, onStart, onResume, onDiscard, onShiftWeek }){
         </div>
 
         {state.active && (() => {
-          const w = PROGRAM.find(p => p.id === state.active.workoutId) || PROGRAM[0];
+          const w = findWorkout(state.active.workoutId) || PROGRAM[0];
           const col = WCOL[w.id];
           return (
             <div className="card" style={{...accentVars(w.id), borderColor:col.c}}>
@@ -475,9 +567,16 @@ function Home({ state, week, onStart, onResume, onDiscard, onShiftWeek }){
         })()}
 
         <div>
-          <div className="eyebrow" style={{margin:"6px 0 10px"}}>Jouw trainingen</div>
+          <div className="progtabs" role="tablist" aria-label="Programma">
+            {PROGRAMS.map(p =>
+              <button key={p.key} type="button" role="tab" aria-selected={p.key === program.key} data-on={p.key === program.key ? 1 : 0}
+                onClick={() => onProgram(p.key)}>
+                {p.key === "snow" ? "🏂 " : ""}{p.name}<small>{p.flow}</small>
+              </button>)}
+          </div>
+          {program.note && <p className="prognote">{program.note}</p>}
           <div style={{display:"grid",gap:12}}>
-            {PROGRAM.map(w => {
+            {list.map(w => {
               const lastW = state.sessions.slice().reverse().find(s => s.workoutId === w.id);
               const isNext = nextId === w.id;
               const col = WCOL[w.id];
@@ -502,7 +601,7 @@ function Home({ state, week, onStart, onResume, onDiscard, onShiftWeek }){
           </div>
         </div>
         <p style={{fontSize:12.5,color:"var(--mute)",lineHeight:1.6,margin:"4px 2px 0"}}>
-          Mis je een dag? Schuif gewoon door: de app houdt A → B → C aan. Laat wel een rustdag tussen twee trainingen.
+          Mis je een dag? Schuif gewoon door: de app houdt {program.flow} aan. Laat wel een rustdag tussen twee trainingen.
         </p>
       </div>
     </React.Fragment>
@@ -511,7 +610,7 @@ function Home({ state, week, onStart, onResume, onDiscard, onShiftWeek }){
 
 /* ── TRAINING AFLOPEN ──────────────────────────────────── */
 function Runner({ session, week, history, onChange, onQuit, onFinish }){
-  const workout = PROGRAM.find(p => p.id === session.workoutId);
+  const workout = findWorkout(session.workoutId) || PROGRAM[0];
   const blocks = workout.blocks;
   const [rest, setRest] = useState(null); // {end,total}
   const [showFinish, setShowFinish] = useState(false);
@@ -964,7 +1063,7 @@ function History({ state, onOpen, onDelete, onImport }){
           <div className="eyebrow" style={{marginBottom:10}}>Trainingen</div>
           <div style={{display:"grid",gap:8}}>
             {sessions.map((s,i) => {
-              const w = PROGRAM.find(p => p.id === s.workoutId) || {};
+              const w = findWorkout(s.workoutId) || {};
               const col = WCOL[s.workoutId] || WCOL.A;
               const diffs = Object.keys(s.log).map(k => s.log[k].diff).filter(Boolean);
               const notes = Object.keys(s.log).filter(k => s.log[k].note);

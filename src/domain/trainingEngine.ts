@@ -79,7 +79,7 @@ export function suggestProgression({ item, history, exercise, phase, setsForSess
   const past = history.filter((session) =>
     completedSets(session.log?.[item.id]?.sets).some((set) => parsePositive(set.kg) !== null));
   if (!past.length) {
-    return { kg: exercise.start, why: 'startgewicht — bewust onder je oude niveau' };
+    return { kg: exercise.start, why: 'startgewicht — bewust aan de lichte kant' };
   }
 
   const last = past[past.length - 1];

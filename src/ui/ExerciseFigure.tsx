@@ -59,11 +59,12 @@ function frontJoints(p: Pose): Joints {
 const angle = (p: Pose, key: keyof Pose): number | undefined => {
   const v = p[key];
   if (typeof v === 'number') return v;
+  if (key === 'lift' || key === 'shift') return 0;   // geen sprong of verschuiving = 0
   const base = String(key).endsWith('2') ? (String(key).slice(0, -1) as keyof Pose) : null;
   return base && typeof p[base] === 'number' ? (p[base] as number) : undefined;
 };
 
-const POSE_KEYS: (keyof Pose)[] = ['t', 'ua', 'fa', 'th', 'sh', 'hd', 'ft', 'ft2', 'ua2', 'fa2', 'th2', 'sh2'];
+const POSE_KEYS: (keyof Pose)[] = ['t', 'ua', 'fa', 'th', 'sh', 'hd', 'ft', 'ft2', 'ua2', 'fa2', 'th2', 'sh2', 'lift', 'shift'];
 
 const mixPose = (a: Pose, b: Pose, t: number): Pose => {
   const out = { ...a } as Record<string, number>;
@@ -76,13 +77,21 @@ const mixPose = (a: Pose, b: Pose, t: number): Pose => {
   return out as unknown as Pose;
 };
 
+function rotate(j: Joints, deg: number): Joints {
+  const c = Math.cos(rad(deg)), s = Math.sin(rad(deg));
+  const out = {} as Joints;
+  for (const key of Object.keys(j) as JointName[]) out[key] = { x: j[key].x * c - j[key].y * s, y: j[key].x * s + j[key].y * c };
+  return out;
+}
+
 /** Plaatst een houding zo dat het ankerpunt op vaste hoogte boven de grond (y = 0) staat. */
 function placed(fig: Figure, pose: Pose): Joints {
-  const raw = fig.view === 'front' ? frontJoints(pose) : sideJoints(pose);
+  const base = fig.view === 'front' ? frontJoints(pose) : sideJoints(pose);
+  const raw = fig.rot ? rotate(base, fig.rot) : base;
   const [joint, height] = fig.ground ?? ['a', 0];
   const anchor = raw[joint];
-  const dx = -anchor.x;
-  const dy = -height - anchor.y;
+  const dx = -anchor.x + (pose.shift ?? 0);
+  const dy = -height - anchor.y - (pose.lift ?? 0);
   const out = {} as Joints;
   for (const key of Object.keys(raw) as JointName[]) out[key] = { x: raw[key].x + dx, y: raw[key].y + dy };
   return out;

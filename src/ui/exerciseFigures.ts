@@ -9,6 +9,8 @@ export interface Pose {
   t: number; ua: number; fa: number; th: number; sh: number;
   hd?: number; ft?: number; ft2?: number;
   ua2?: number; fa2?: number; th2?: number; sh2?: number;
+  /** Extra hoogte boven het anker (sprong) en horizontale verschuiving (zijwaartse sprong). */
+  lift?: number; shift?: number;
 }
 
 export interface Ref { j: JointName; dx?: number; dy?: number }
@@ -31,6 +33,8 @@ export interface Figure {
   image?: string;
   note?: string;
   view?: 'side' | 'front';
+  /** Draait het hele figuur (graden, met de klok mee), bijv. voor een side plank in vooraanzicht. */
+  rot?: number;
   /** Ankerpunt en de hoogte daarvan boven de grond; standaard de voet op de grond. */
   ground?: [JointName, number];
   a: Pose;
@@ -293,6 +297,80 @@ export const FIGURES: Record<string, Figure> = {
     alt: 'Op je onderarmen en tenen, lichaam in één rechte lijn',
     ground: ['a', 7],
     a: { t: -6, ua: 82, fa: 0, th: 168, sh: 168 },
+  },
+  /* ── Snowboard Performance ─────────────────── */
+  sl_rdl: {
+    alt: 'Op één been, dumbbell in de hand: heup naar achter tot je romp en achterste been één lijn vormen',
+    a: { t: -90, ua: 90, fa: 90, th: 90, sh: 90, th2: 95, sh2: 100 },
+    b: { t: -5, ua: 90, fa: 90, th: 85, sh: 95, th2: 175, sh2: 175 },
+    gear: [db()],
+  },
+  lat_lunge: {
+    alt: 'Vooraanzicht: brede stand, zak opzij over één been terwijl het andere been gestrekt blijft',
+    view: 'front',
+    a: { t: -90, ua: 110, fa: -100, th: 70, sh: 75 },
+    b: { t: -90, ua: 110, fa: -100, th: 45, sh: 100, th2: 120, sh2: 120 },
+    gear: [db()],
+  },
+  step_down: {
+    alt: 'Op een verhoging op één been: langzaam door de knie zakken tot de andere hiel de grond raakt',
+    ground: ['a', 20],
+    a: { t: -88, ua: 80, fa: 80, th: 90, sh: 90, th2: 70, sh2: 95 },
+    b: { t: -60, ua: 20, fa: 10, th: 15, sh: 120, th2: 64, sh2: 66 },
+    gear: [{ k: 'box', at: { j: 'a', dy: 2 }, x1: -26, x2: 8 }],
+  },
+  side_plank: {
+    alt: 'Zijplank: op één onderarm en de zijkant van je voeten, lichaam in één rechte lijn',
+    view: 'front',
+    rot: 72,
+    a: { t: -90, ua: 18, fa: -72, ua2: -162, fa2: -162, th: 90, sh: 90, th2: 90, sh2: 90 },
+  },
+  wall_sit: {
+    alt: 'Rug tegen de muur, bovenbenen horizontaal, knieën boven je enkels: vasthouden',
+    a: { t: -90, ua: 90, fa: 90, th: 0, sh: 90 },
+    gear: [{ k: 'line', p1: { j: 'h', dx: -7, dy: 29 }, p2: { j: 'h', dx: -7, dy: -78 }, w: 5 }],
+  },
+  band_walk: {
+    alt: 'Vooraanzicht: elastiek om je knieën, half gebogen zijwaarts stappen zonder dat je knieën naar binnen vallen',
+    view: 'front',
+    a: { t: -90, ua: 60, fa: 125, th: 82, sh: 96 },
+    b: { t: -90, ua: 60, fa: 125, th: 65, sh: 100, th2: 98, sh2: 84 },
+    gear: [{ k: 'line', p1: { j: 'k' }, p2: { j: 'k2' }, live: true, w: 3, behind: false }],
+  },
+  squat_jump: {
+    alt: 'Vanuit een squat explosief omhoog springen en zacht landen door je knieën',
+    a: { t: -55, ua: 140, fa: 140, th: 10, sh: 110 },
+    b: { t: -90, ua: -100, fa: -95, th: 92, sh: 92, ft: 70, ft2: 70, lift: 18 },
+  },
+  skater: {
+    alt: 'Vooraanzicht: van het ene been zijwaarts naar het andere springen en de landing 2 tellen vasthouden',
+    view: 'front',
+    a: { t: -90, ua: 60, fa: 60, ua2: 60, fa2: 60, th: 92, sh: 88, th2: 70, sh2: 15 },
+    b: { t: -90, ua: 120, fa: 120, ua2: 120, fa2: 120, th: 110, sh: 165, th2: 88, sh2: 92, lift: 23.3, shift: -60 },
+  },
+  dead_bug: {
+    alt: 'Op je rug, armen omhoog en knieën boven je heupen: tegengestelde arm en been uitstrekken, onderrug blijft op de grond',
+    ground: ['h', 4],
+    a: { t: 0, ua: -90, fa: -90, th: -90, sh: 180 },
+    b: { t: 0, ua: 5, fa: 0, ua2: -90, fa2: -90, th: -90, sh: 180, th2: 175, sh2: 178 },
+  },
+  lat_hops: {
+    alt: 'Vooraanzicht: met twee voeten tegelijk snel zijwaarts heen en weer springen',
+    view: 'front',
+    a: { t: -90, ua: 70, fa: 60, th: 85, sh: 95 },
+    b: { t: -90, ua: 70, fa: 60, th: 85, sh: 95, lift: 10, shift: 34 },
+  },
+  sl_balance: {
+    alt: 'Op één been op een balanskussen, knie licht gebogen, andere knie omhoog',
+    ground: ['a', 8],
+    a: { t: -90, ua: 0, fa: 0, th: 85, sh: 95, th2: 20, sh2: 100 },
+    b: { t: -94, ua: 10, fa: 5, th: 85, sh: 95, th2: 20, sh2: 100 },
+    gear: [{ k: 'box', at: { j: 'a', dy: 2 }, x1: -14, x2: 18 }],
+  },
+  air_squat: {
+    alt: 'Zonder gewicht diep zakken met de borst omhoog en weer omhoog komen',
+    a: { t: -90, ua: 0, fa: 0, th: 92, sh: 88 },
+    b: { t: -55, ua: 10, fa: 10, th: 5, sh: 112 },
   },
 };
 
