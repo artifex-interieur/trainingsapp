@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Interieur Toolkit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="tabs" role="tablist" aria-label="Onderdelen">
+  <button role="tab" data-tab="licht" aria-selected="true">Licht</button>
+  <button role="tab" data-tab="varianten">Varianten</button>
+  <button role="tab" data-tab="zon">Zon</button>
+  <button role="tab" data-tab="scenes">Scènes</button>
+  <button role="tab" data-tab="tags">Tags</button>
+  <button role="tab" data-tab="kasten">Kasten</button>
+  <button role="tab" data-tab="check">Check</button>
+  <button role="tab" data-tab="materialen">Materialen</button>
+</nav>
+<div class="selbar" id="selbar">Niets geselecteerd</div>
+<main id="view" aria-live="polite"></main>
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
